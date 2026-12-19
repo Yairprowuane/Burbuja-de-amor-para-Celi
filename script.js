@@ -79,6 +79,7 @@ function acceptWelcome() {
     experience.setAttribute("aria-hidden", "false");
     experience.querySelector(".message").focus();
     showMusicNotice("Haz doble click para escuchar el fondo");
+    createTextBubble();
     window.setInterval(createTextBubble, 500);
 }
 
