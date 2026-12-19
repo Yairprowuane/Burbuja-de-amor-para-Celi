@@ -1,0 +1,442 @@
+/* Fondo, distribución y tipografía general */
+body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    min-height: 100vh;
+    margin: 0;
+    background: url("https://img.freepik.com/vector-gratis/tema-san-valentin-corazones-cielo-rosa_1308-38030.jpg") no-repeat center center;
+    background-size: cover;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Ventana de bienvenida que cubre la página antes de aceptar */
+.welcome-screen {
+    position: fixed;
+    z-index: 10;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+    overflow-y: auto;
+    background:
+        radial-gradient(ellipse at 15% 15%, rgba(196, 44, 131, 0.3), transparent 42%),
+        radial-gradient(ellipse at 85% 85%, rgba(112, 55, 187, 0.34), transparent 44%),
+        rgba(10, 8, 16, 0.88);
+    backdrop-filter: blur(12px);
+}
+
+/* El atributo hidden debe ocultar la ventana al aceptar */
+.welcome-screen[hidden] {
+    display: none;
+}
+
+/* Marco principal con la combinación negro, rosa y morado */
+.welcome-panel {
+    width: min(100%, 560px);
+    box-sizing: border-box;
+    padding: clamp(16px, 4vw, 24px);
+    border: 1px solid rgba(242, 141, 207, 0.45);
+    border-radius: 30px;
+    background: linear-gradient(145deg, #17111e 0%, #211426 52%, #17111e 100%);
+    box-shadow:
+        0 24px 80px rgba(0, 0, 0, 0.55),
+        0 0 38px rgba(200, 61, 154, 0.19);
+    color: #fff4fb;
+}
+
+/* Imagen con esquinas redondeadas dentro del panel */
+.welcome-image {
+    position: relative;
+    height: clamp(180px, 32vh, 270px);
+    overflow: hidden;
+    border: 1px solid rgba(240, 176, 222, 0.48);
+    border-radius: 22px;
+    background: #26172f;
+}
+
+.welcome-image::before {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(rgba(21, 12, 27, 0.25), rgba(21, 12, 27, 0.25)),
+        url("https://i.pinimg.com/736x/2a/95/f2/2a95f2790a5d7dfc53c313fd8d3c90d8.jpg") center / cover;
+    content: "";
+    filter: blur(14px);
+    transform: scale(1.08);
+}
+
+.welcome-image img {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+}
+
+.image-caption {
+    position: absolute;
+    z-index: 2;
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    padding: 8px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 14px;
+    background: rgba(15, 10, 20, 0.66);
+    color: #fff4fb;
+    font-size: 0.9rem;
+    backdrop-filter: blur(8px);
+}
+
+/* Rectángulo de información y explicación */
+.welcome-information {
+    margin-top: 16px;
+    padding: clamp(16px, 4vw, 22px);
+    border: 1px solid rgba(173, 120, 214, 0.35);
+    border-radius: 20px;
+    background: linear-gradient(120deg, rgba(65, 35, 75, 0.78), rgba(37, 26, 48, 0.88));
+    text-align: left;
+}
+
+.welcome-kicker {
+    margin: 0 0 8px;
+    color: #f0a3d2;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+}
+
+.welcome-information h1 {
+    margin: 0;
+    color: #ffb4de;
+    font-size: clamp(1.45rem, 6vw, 2rem);
+}
+
+.welcome-information p:last-child {
+    margin: 10px 0 0;
+    color: #f0e5f2;
+    font-size: clamp(0.9rem, 3.5vw, 1rem);
+    line-height: 1.55;
+}
+
+/* Pequeñas tarjetas decorativas */
+.welcome-tiles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.welcome-tile {
+    display: flex;
+    min-width: 0;
+    min-height: 54px;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    box-sizing: border-box;
+    padding: 9px 7px;
+    border: 1px solid rgba(221, 130, 205, 0.32);
+    border-radius: 15px;
+    background: linear-gradient(145deg, rgba(55, 34, 65, 0.92), rgba(30, 24, 42, 0.94));
+    color: #f6eafa;
+    font-size: clamp(0.72rem, 3vw, 0.86rem);
+}
+
+.welcome-tile span:first-child {
+    color: #f598d0;
+    font-size: 1.15rem;
+}
+
+/* Botón único para entrar a la experiencia */
+.welcome-actions {
+    display: flex;
+    justify-content: center;
+    margin-top: 18px;
+}
+
+.accept-button {
+    min-width: 180px;
+    min-height: 50px;
+    padding: 12px 30px;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 999px;
+    background: linear-gradient(105deg, #e54b9c, #a54ee0 58%, #8054d8);
+    box-shadow: 0 8px 22px rgba(194, 66, 163, 0.3);
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    transition: filter 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.accept-button:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(194, 66, 163, 0.42);
+}
+
+.accept-button:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 4px;
+}
+
+/* Mantiene la experiencia principal oculta hasta aceptar */
+.experience[hidden] {
+    display: none;
+}
+
+.experience:not([hidden]) {
+    position: fixed;
+    z-index: 1;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Mensaje principal */
+.message {
+    position: relative;
+    z-index: 2;
+    max-width: calc(100vw - 32px);
+    box-sizing: border-box;
+    background: rgba(255, 255, 255, 0.8);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+    font-size: clamp(24px, 6vw, 28px);
+    color: #d63384;
+    font-weight: bold;
+    animation: bounce 1s infinite;
+}
+
+/* Etiquetas breves para identificar lo que incluye la experiencia */
+.experience-tags {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    max-width: calc(100vw - 32px);
+    margin-top: 16px;
+}
+
+.experience-tag {
+    padding: 7px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    border-radius: 999px;
+    background: rgba(116, 37, 75, 0.88);
+    box-shadow: 0 4px 12px rgba(60, 15, 40, 0.18);
+    color: #fff;
+    font-size: 0.85rem;
+}
+
+/* Movimiento vertical del mensaje principal */
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+/* Posición y animación de los corazones */
+.hearts {
+    position: absolute;
+    font-size: 40px;
+    animation: floatHearts 6s infinite ease-in-out;
+}
+
+@keyframes floatHearts {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(150px); }
+    100% { transform: translateY(0); }
+}
+
+/* Posiciones originales de los corazones */
+.hearts:nth-child(1) { left: 20%; }
+.hearts:nth-child(2) { left: 40%; }
+.hearts:nth-child(3) { left: 60%; }
+.hearts:nth-child(4) { left: 80%; }
+.hearts:nth-child(5) { left: 10%; }
+
+/* Posición y aparición/desaparición de las flores */
+.flowers {
+    position: absolute;
+    bottom: 10%;
+    font-size: 30px;
+    animation: flowerAnimation 5s infinite ease-in-out;
+}
+
+@keyframes flowerAnimation {
+    0% { transform: translateY(0); opacity: 0; }
+    50% { transform: translateY(-50px); opacity: 1; }
+    100% { transform: translateY(0); opacity: 0; }
+}
+
+/* Posiciones originales de las flores */
+.flowers:nth-child(1) { left: 10%; }
+.flowers:nth-child(2) { left: 30%; }
+.flowers:nth-child(3) { left: 50%; }
+.flowers:nth-child(4) { left: 70%; }
+.flowers:nth-child(5) { left: 90%; }
+
+/* Posición y animación de las burbujas decorativas */
+.bubbles {
+    position: absolute;
+    bottom: 10%;
+    font-size: 25px;
+    animation: bubbleAnimation 7s infinite ease-in-out;
+}
+
+@keyframes bubbleAnimation {
+    0% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-100px) scale(1.3); }
+    100% { transform: translateY(0) scale(1); }
+}
+
+/* Posiciones originales de las burbujas decorativas */
+.bubbles:nth-child(1) { left: 10%; }
+.bubbles:nth-child(2) { left: 30%; }
+.bubbles:nth-child(3) { left: 50%; }
+.bubbles:nth-child(4) { left: 70%; }
+.bubbles:nth-child(5) { left: 90%; }
+
+/* Capa transparente que ocupa toda la pantalla */
+#bubbles-text {
+    position: fixed;
+    z-index: 1;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+/* Aspecto y animación original de cada burbuja con texto */
+.text-bubble {
+    position: absolute;
+    box-sizing: border-box;
+    max-width: min(85vw, 360px);
+    padding: 10px 20px;
+    border-radius: 25px;
+    background: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    color: #d63384;
+    font-family: cursive;
+    font-size: clamp(14px, 3.5vw, 18px);
+    overflow-wrap: anywhere;
+    animation: floatText 8s linear forwards;
+}
+
+/* Trayectoria original de cada burbuja: aparece, flota y desaparece */
+@keyframes floatText {
+    0% {
+        opacity: 0;
+        transform: translateY(20px) scale(0.8);
+    }
+
+    50% {
+        opacity: 1;
+        transform: translateY(-40px) scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-120px) scale(1);
+    }
+}
+
+/* Aviso temporal de pausa, reproducción o error de la música */
+.music-notice {
+    position: fixed;
+    z-index: 3;
+    right: max(16px, env(safe-area-inset-right));
+    bottom: max(16px, env(safe-area-inset-bottom));
+    left: max(16px, env(safe-area-inset-left));
+    width: fit-content;
+    max-width: min(420px, calc(100vw - 32px));
+    box-sizing: border-box;
+    margin: 0 auto;
+    padding: 12px 18px;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 999px;
+    background: rgba(116, 37, 75, 0.92);
+    box-shadow: 0 6px 18px rgba(60, 15, 40, 0.22);
+    color: #fff;
+    font-size: 14px;
+    line-height: 1.4;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: opacity 180ms ease, transform 180ms ease, visibility 180ms ease;
+    pointer-events: none;
+}
+
+.music-notice.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* Ajustes para teléfonos */
+@media (max-width: 480px) {
+    .message {
+        padding: 20px;
+    }
+
+    .text-bubble {
+        max-width: calc(100vw - 24px);
+        padding: 9px 14px;
+    }
+
+    .welcome-panel {
+        border-radius: 24px;
+    }
+
+    .welcome-tiles {
+        gap: 7px;
+    }
+}
+
+@media (max-height: 620px) {
+    .welcome-screen {
+        place-items: start center;
+    }
+
+    .welcome-image {
+        height: 150px;
+    }
+
+    .welcome-information {
+        margin-top: 10px;
+        padding: 14px;
+    }
+
+    .welcome-tiles {
+        margin-top: 10px;
+    }
+}
+
+/* Respeta la preferencia del dispositivo para reducir movimiento */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

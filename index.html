@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <!-- Configuración general de la página -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f8bfd7">
+    <meta name="description" content="Una paginita con mensajes, burbujas y una canción, hecha con cariño.">
+    <title>Bubbles Love Celi :v</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Ventana inicial con la explicación de la experiencia -->
+    <section id="welcome-screen" class="welcome-screen" role="dialog" aria-modal="true"
+        aria-labelledby="welcome-title" aria-describedby="welcome-description">
+        <div class="welcome-panel">
+            <!-- Imagen destacada de la bienvenida -->
+            <div class="welcome-image">
+                <img
+                    src="https://i.pinimg.com/736x/2a/95/f2/2a95f2790a5d7dfc53c313fd8d3c90d8.jpg"
+                    alt="Cielo rosado decorado con corazones">
+                <span class="image-caption" aria-hidden="true">Un detalle hecho con cariño para ti.</span>
+            </div>
+
+            <!-- Información sobre el propósito de la página -->
+            <div class="welcome-information">
+                <h1 id="welcome-title">Me gustas ❤️</h1>
+                <p id="welcome-description">
+                    Bueno... hice esta paginita para ti 🙈. Hay mensajitos, burbujas y una canción
+                    que puedes poner con doble clic para pausar y reanudar.
+                    Ojalá te saque una sonrisita y te guste ♡
+                </p>
+            </div>
+
+            <!-- Tarjetas decorativas con el contenido de la experiencia -->
+            <div class="welcome-tiles" aria-label="Detalles de la página">
+                <div class="welcome-tile"><span aria-hidden="true">♡</span><span>Con cariño</span></div>
+                <div class="welcome-tile"><span aria-hidden="true">✦</span><span>Un mensaje</span></div>
+                <div class="welcome-tile"><span aria-hidden="true">♫</span><span>Música</span></div>
+            </div>
+
+            <!-- Única opción para abrir el contenido -->
+            <form id="welcome-form" class="welcome-actions">
+                <button id="accept-button" class="accept-button" type="submit" autofocus>
+                    Aceptar
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Contenido que se muestra después de aceptar -->
+    <div id="experience" class="experience" hidden aria-hidden="true">
+        <!-- Mensaje principal -->
+        <main class="message" tabindex="-1">Me gustas ❤️</main>
+
+        <!-- Capa donde aparecen los mensajes flotantes -->
+        <div id="bubbles-text" aria-hidden="true"></div>
+
+        <!-- Elementos decorativos originales -->
+        <div class="hearts"></div>
+        <div class="hearts"></div>
+        <div class="hearts"></div>
+        <div class="hearts"></div>
+        <div class="hearts"></div>
+
+        <div class="flowers"></div>
+        <div class="flowers"></div>
+        <div class="flowers"></div>
+        <div class="flowers"></div>
+        <div class="flowers"></div>
+
+        <div class="bubbles"></div>
+        <div class="bubbles"></div>
+        <div class="bubbles"></div>
+        <div class="bubbles"></div>
+        <div class="bubbles"></div>
+    </div>
+
+    <!-- La canción inicia o se pausa con doble clic -->
+    <audio id="musica" loop preload="none">
+        <source src="Love Mochine.mp3" type="audio/mpeg">
+        Tu navegador no puede reproducir audio.
+    </audio>
+
+    <!-- Aviso temporal para el estado de la música -->
+    <div id="music-notice" class="music-notice" role="status" aria-live="polite"
+        aria-atomic="true" aria-hidden="true"></div>
+
+    <!-- Lógica de burbujas y música -->
+    <script src="script.js"></script>
+</body>
+
+</html>
