@@ -395,12 +395,14 @@ body {
     transform: translateY(0);
 }
 
-/* Ajustes para teléfonos */
-@media (max-width: 480px) {
+@media (max-width: 480px), (pointer: coarse) {
     #bubbles-text {
         position: absolute;
     }
+}
 
+/* Ajustes para teléfonos */
+@media (max-width: 480px) {
     .welcome-panel {
         border-radius: 24px;
     }
@@ -442,5 +444,11 @@ body {
     .text-bubble {
         animation: none !important;
         opacity: 1;
+    }
+}
+
+@media (pointer: coarse) and (prefers-reduced-motion: reduce) {
+    .text-bubble {
+        animation: floatText 8s linear forwards !important;
     }
 }
