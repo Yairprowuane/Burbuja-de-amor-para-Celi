@@ -36,7 +36,7 @@ function positionBubble(bubble) {
     bubble.style.top = `${Math.random() * maxTop}px`;
 }
 
-// Crea una burbuja, conserva su animación y la elimina después de ocho segundos
+// Crea una burbuja ascendente y la elimina al completar el recorrido
 function createTextBubble() {
     const bubble = document.createElement("div");
     bubble.className = "text-bubble";
